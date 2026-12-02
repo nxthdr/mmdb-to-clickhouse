@@ -13,7 +13,7 @@ jobs:
       clickhouse:
         # Same version as production (coreams01). See the infrastructure repo
         # for why it is pinned there.
-        image: clickhouse/clickhouse-server:26.5.1
+        image: clickhouse/clickhouse-server:26.11.8
         env:
           CLICKHOUSE_SKIP_USER_SETUP: 1
         ports:
