@@ -6,7 +6,7 @@ Import MMDB files into ClickHouse.
 
 > [!NOTE]
 > This is nxthdr's maintained copy of `mmdb-to-clickhouse`, written by
-> [Maxime Mouchet](https://github.com/maxmouchet) and released under the MIT
+> [June](https://github.com/junekiwi) and released under the MIT
 > license (see [LICENSE](LICENSE)). The original repository and its container
 > images were removed from GitHub in late 2026; the full original history is
 > preserved here. nxthdr uses it for the IPinfo enrichment of its ClickHouse
