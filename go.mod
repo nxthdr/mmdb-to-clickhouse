@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/ClickHouse/clickhouse-go/v2 v2.52.0
 	github.com/oschwald/maxminddb-golang v1.13.1
-	golang.org/x/exp v0.0.0-20231219180239-dc181d75b848
+	golang.org/x/exp v0.0.0-20261201173642-769317750722
 )
 
 require (
