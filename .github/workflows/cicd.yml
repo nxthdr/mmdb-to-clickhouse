@@ -31,8 +31,9 @@ jobs:
         run: go run . -dsn clickhouse://localhost:9000 -mmdb example.mmdb -name example_mmdb -reload -test
 
   docker:
-    # Images are only published from this repository, never from pull requests.
-    if: github.event_name == 'push'
+    # Publish only from main and from tags: never from pull requests, and never
+    # from other branches (Renovate's would otherwise each push an image).
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
     runs-on: ubuntu-latest
     needs: [ tests ]
     permissions:
