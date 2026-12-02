@@ -1,9 +1,21 @@
 # mmdb-to-clickhouse
 
-[![Release](https://github.com/maxmouchet/mmdb-to-clickhouse/actions/workflows/release.yaml/badge.svg)](https://github.com/maxmouchet/mmdb-to-clickhouse/actions/workflows/release.yaml)
-[![Test](https://github.com/maxmouchet/mmdb-to-clickhouse/actions/workflows/test.yaml/badge.svg)](https://github.com/maxmouchet/mmdb-to-clickhouse/actions/workflows/test.yaml)
+[![CICD](https://github.com/nxthdr/mmdb-to-clickhouse/actions/workflows/cicd.yml/badge.svg)](https://github.com/nxthdr/mmdb-to-clickhouse/actions/workflows/cicd.yml)
 
 Import MMDB files into ClickHouse.
+
+> [!NOTE]
+> This is nxthdr's maintained copy of `mmdb-to-clickhouse`, written by
+> [Maxime Mouchet](https://github.com/maxmouchet) and released under the MIT
+> license (see [LICENSE](LICENSE)). The original repository and its container
+> images were removed from GitHub in late 2026; the full original history is
+> preserved here. nxthdr uses it for the IPinfo enrichment of its ClickHouse
+> datasets.
+>
+> `ghcr.io/nxthdr/mmdb-to-clickhouse:1.2.1` is the original upstream release
+> image (built from commit `373a4f4`), mirrored unchanged. Images built from
+> this repository are published as `:main`, `:sha-<commit>` and new `:X.Y.Z`
+> versions.
 
 This repository contains a dummy `example.mmdb` file for testing purpose.
 To get real data, check out the free [Country & ASN database](https://ipinfo.io/products/free-ip-database) from [<img src="https://ipinfo.io/static/ipinfo-small.svg" alt="IPinfo" width="12"/> IPinfo](https://ipinfo.io) which is also supported by this tool.
@@ -24,14 +36,15 @@ To get real data, check out the free [Country & ASN database](https://ipinfo.io/
 
 ## Installation
 
-Download the latest [release](https://github.com/maxmouchet/mmdb-to-clickhouse/releases/latest) for your operating system and run:
+Build it with Go:
 ```bash
-./mmdb-to-clickhouse -h
+go install github.com/nxthdr/mmdb-to-clickhouse@latest
+mmdb-to-clickhouse -h
 ```
 
-You can also run it through Docker with:
+Or run it through Docker:
 ```bash
-docker run --rm -it ghcr.io/maxmouchet/mmdb-to-clickhouse -h
+docker run --rm -it ghcr.io/nxthdr/mmdb-to-clickhouse:main -h
 ```
 
 ## Example usage
@@ -43,7 +56,7 @@ docker run --name clickhouse --rm -d -p 9000:9000 clickhouse/clickhouse-server
 
 Then download the example MMDB file:
 ```bash
-wget https://github.com/maxmouchet/mmdb-to-clickhouse/raw/main/example.mmdb
+wget https://github.com/nxthdr/mmdb-to-clickhouse/raw/main/example.mmdb
 ```
 
 And run `mmdb-to-clickhouse`:

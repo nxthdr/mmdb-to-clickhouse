@@ -1,4 +1,4 @@
-module github.com/maxmouchet/mmdb-to-clickhouse
+module github.com/nxthdr/mmdb-to-clickhouse
 
 go 1.21.5
 
