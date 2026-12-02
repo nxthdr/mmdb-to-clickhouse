@@ -3,11 +3,10 @@ package main
 import (
 	"fmt"
 	"log"
+	"maps"
 	"math/big"
 	"slices"
 	"strings"
-
-	"golang.org/x/exp/maps"
 )
 
 type column struct {
@@ -33,8 +32,7 @@ func flattenRecordRecursive(m map[string]interface{}, parent string) []pair {
 	pairs := make([]pair, 0)
 
 	// Map iteration order is not guaranteed in Go, so we sort the key to ensure we always get the same order.
-	keys := maps.Keys(m)
-	slices.Sort(keys)
+	keys := slices.Sorted(maps.Keys(m))
 
 	for _, key := range keys {
 		value := m[key]

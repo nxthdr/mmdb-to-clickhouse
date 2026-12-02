@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/ClickHouse/clickhouse-go/v2"
-	"github.com/oschwald/maxminddb-golang"
+	"github.com/oschwald/maxminddb-golang/v2"
 )
 
 func check(err error) {
@@ -60,8 +60,9 @@ func main() {
 	check(err)
 	defer db.Close()
 
+	// The schema is inferred from the first record of the data section.
 	record := make(map[string]interface{})
-	err = db.Decode(0, &record)
+	err = db.LookupOffset(0).Decode(&record)
 	check(err)
 
 	netSchemaStr := "`network` String, `pointer` UInt64, `partition` Date"
@@ -89,8 +90,6 @@ func main() {
 	check(dropPartition(ctx, conn, valTable, *partition))
 
 	log.Printf("Inserting data")
-	networks := db.Networks(maxminddb.SkipAliasedNetworks)
-
 	netBatch, err := prepareBatch(ctx, conn, netTable)
 	check(err)
 	valBatch, err := prepareBatch(ctx, conn, valTable)
@@ -100,14 +99,17 @@ func main() {
 	valCount := 0
 	offsetToPointer := make(map[uintptr]int)
 
-	for networks.Next() {
-		network, err := networks.Network(&record)
-		check(err)
+	// Networks skips the aliases of the IPv4 subtree (::ffff:0:0/96, 2002::/16,
+	// ...) and networks without data by default, as v1 did with
+	// SkipAliasedNetworks.
+	for result := range db.Networks() {
+		check(result.Err())
+		offset := result.Offset()
 
-		offset, err := db.LookupOffset(network.IP)
-		check(err)
-
+		// Many networks share a data record: decode each record only once.
 		if _, ok := offsetToPointer[offset]; !ok {
+			record := make(map[string]interface{})
+			check(result.Decode(&record))
 			pointer := valCount + 1 // Reserve index 0 for unknown values
 			offsetToPointer[offset] = pointer
 			flattened := flattenRecord(record)
@@ -122,7 +124,7 @@ func main() {
 			valCount += 1
 		}
 
-		err = netBatch.Append(network, offsetToPointer[offset], partition)
+		err = netBatch.Append(result.Prefix().String(), offsetToPointer[offset], partition)
 		check(err)
 
 		netCount += 1
@@ -160,9 +162,5 @@ func main() {
 		err = conn.QueryRow(ctx, query).Scan(&val)
 		check(err)
 		log.Printf("Test query result: %s", val)
-	}
-
-	if networks.Err() != nil {
-		log.Fatal(networks.Err())
 	}
 }
