@@ -1,6 +1,6 @@
 # Cross-compile natively on the build platform; the binary is static, so the
 # runtime image only needs the binary itself.
-FROM --platform=$BUILDPLATFORM golang:1.23 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27 AS builder
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
