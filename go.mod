@@ -3,7 +3,7 @@ module github.com/nxthdr/mmdb-to-clickhouse
 go 1.26.0
 
 require (
-	github.com/ClickHouse/clickhouse-go/v2 v2.52.0
+	github.com/ClickHouse/clickhouse-go/v2 v2.53.0
 	github.com/oschwald/maxminddb-golang/v2 v2.10.0
 )
 
